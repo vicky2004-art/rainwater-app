@@ -434,26 +434,26 @@
                 text-align: center;
                 gap: 15px;
             }
-            
+           
             nav ul {
                 gap: 15px;
                 flex-wrap: wrap;
                 justify-content: center;
             }
-            
+           
             .hero h1 {
                 font-size: 2.5rem;
             }
-            
+           
             .hero-buttons {
                 flex-direction: column;
                 align-items: center;
             }
-            
+           
             .form-grid {
                 grid-template-columns: 1fr;
             }
-            
+           
             .trust-badge {
                 flex-direction: column;
             }
@@ -474,7 +474,7 @@
         .tab {
             padding: 12px 25px;
             background: var(--light-gray);
-            border-radius: 8px 8px 0 0;
+                    border-radius: 8px 8px 0 0;
             cursor: pointer;
             transition: var(--transition);
             font-weight: 500;
@@ -586,8 +586,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 72px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .team-member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover .team-member-img img {
+            transform: scale(1.05);
         }
 
         .team-info {
@@ -610,12 +621,16 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            position: relative;
         }
 
         #location-map {
             width: 100%;
             height: 100%;
             border-radius: var(--radius);
+            position: absolute;
+            top: 0;
+            left: 0;
         }
 
         /* Print Report Section */
@@ -721,6 +736,206 @@
         .testimonials {
             display: none;
         }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 350px;
+            max-width: 90vw;
+        }
+
+        .chatbot-toggle {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--shadow-hover);
+            transition: var(--transition);
+            margin-left: auto;
+        }
+
+        .chatbot-toggle:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .chatbot-window {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-hover);
+            overflow: hidden;
+            display: none;
+            flex-direction: column;
+            height: 450px;
+            margin-bottom: 10px;
+        }
+
+        .chatbot-header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chatbot-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .message {
+            padding: 10px 15px;
+            border-radius: 18px;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+
+        .bot-message {
+            background: var(--light-gray);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 10px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            border-radius: 20px;
+            background: var(--light);
+        }
+
+        .chatbot-input input:focus {
+            outline: none;
+            box-shadow: none;
+        }
+
+        .chatbot-send {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: var(--transition);
+        }
+
+        .chatbot-send:hover {
+            background: var(--primary-dark);
+        }
+
+        .suggested-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .suggested-question {
+            background: var(--light);
+            border: 1px solid var(--primary-light);
+            border-radius: 15px;
+            padding: 5px 10px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .suggested-question:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 40px;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .faq-question {
+            background: var(--light);
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background: var(--primary-light);
+            color: white;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: white;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 15px 20px;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
     </style>
 </head>
 <body>
@@ -791,42 +1006,42 @@
         <section id="assessment" class="card">
             <h2 class="card-title"><i class="fas fa-clipboard-list"></i> Rainwater Harvesting Assessment</h2>
             <p>Complete the form below to get a detailed analysis of your rainwater harvesting potential and customized recommendations.</p>
-            
+           
             <form id="assessment-form">
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="name"><i class="fas fa-user"></i> Name</label>
                         <input type="text" id="name" required placeholder="Enter your full name">
                     </div>
-                    
+                   
                     <div class="form-group">
                         <label for="email"><i class="fas fa-envelope"></i> Email</label>
                         <input type="email" id="email" required placeholder="Enter your email address">
                     </div>
-                    
+                   
                     <div class="form-group">
                         <label for="location"><i class="fas fa-map-marker-alt"></i> Location</label>
                         <input type="text" id="location" required placeholder="Enter your city or address">
                         <small>Enter a valid location for accurate rainfall data</small>
                     </div>
-                    
+                   
                     <div class="form-group">
                         <label for="dwellers"><i class="fas fa-users"></i> Number of Dwellers</label>
                         <input type="number" id="dwellers" required min="1" placeholder="Number of people">
                     </div>
-                    
+                   
                     <div class="form-group">
                         <label for="roof-area"><i class="fas fa-home"></i> Roof Area (m²)</label>
                         <input type="number" id="roof-area" required min="1" placeholder="Area in square meters">
                         <small>Total catchment area of your roof</small>
                     </div>
-                    
+                   
                     <div class="form-group">
                         <label for="open-space"><i class="fas fa-vector-square"></i> Available Open Space (m²)</label>
                         <input type="number" id="open-space" required min="1" placeholder="Area in square meters">
                         <small>For recharge structures or storage tanks</small>
                     </div>
-                    
+                   
                     <div class="form-group">
                         <label for="roof-type"><i class="fas fa-layer-group"></i> Roof Type</label>
                         <select id="roof-type" required>
@@ -838,7 +1053,7 @@
                             <option value="other">Other</option>
                         </select>
                     </div>
-                    
+                   
                     <div class="form-group">
                         <label for="soil-type"><i class="fas fa-seedling"></i> Soil Type</label>
                         <select id="soil-type" required>
@@ -849,20 +1064,20 @@
                             <option value="rocky">Rocky</option>
                         </select>
                     </div>
-                    
+                   
                     <div class="form-group">
                         <label for="rainfall"><i class="fas fa-cloud-rain"></i> Average Annual Rainfall (mm)</label>
                         <input type="number" id="rainfall" required min="100" max="10000" placeholder="e.g., 1200 mm">
                         <small>We'll auto-detect based on location if possible</small>
                     </div>
-                    
+                   
                     <div class="form-group">
                         <label for="water-rate"><i class="fas fa-money-bill-wave"></i> Current Water Rate (per 1000L)</label>
                         <input type="number" id="water-rate" required min="1" placeholder="e.g., 50">
                         <small>Your local water rate for cost analysis</small>
                     </div>
                 </div>
-                
+               
                 <button type="submit" class="btn"><i class="fas fa-calculator"></i> Calculate Potential</button>
             </form>
         </section>
@@ -876,7 +1091,7 @@
             <div class="card">
                 <h2 class="card-title"><i class="fas fa-chart-bar"></i> Assessment Results</h2>
                 <p>Based on your inputs, here's your personalized rainwater harvesting assessment:</p>
-                
+               
                 <div class="tab-container">
                     <div class="tabs">
                         <div class="tab active" data-tab="overview">Overview</div>
@@ -885,7 +1100,7 @@
                         <div class="tab" data-tab="cost">Cost Analysis</div>
                         <div class="tab" data-tab="location">Location Analysis</div>
                     </div>
-                    
+                   
                     <div class="tab-content active" id="overview-tab">
                         <div class="result-grid">
                             <div class="result-card animated-card">
@@ -895,7 +1110,7 @@
                                     <canvas id="feasibilityChart"></canvas>
                                 </div>
                             </div>
-                            
+                           
                             <div class="result-card animated-card">
                                 <h3><i class="fas fa-tint"></i> Water Potential</h3>
                                 <p id="water-potential">Your annual rainwater harvesting potential is approximately <strong>45,000 liters</strong>.</p>
@@ -904,7 +1119,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+                       
                         <div class="result-card animated-card">
                             <h3><i class="fas fa-lightbulb"></i> Key Recommendations</h3>
                             <ul style="padding-left: 20px; margin-top: 15px;">
@@ -915,7 +1130,7 @@
                             </ul>
                         </div>
                     </div>
-                    
+                   
                     <div class="tab-content" id="water-tab">
                         <h3>Detailed Water Analysis</h3>
                         <div class="chart-container">
@@ -930,7 +1145,7 @@
                                     <p><strong>Seasonal Distribution:</strong> Mostly June-September (80% of total)</p>
                                 </div>
                             </div>
-                            
+                           
                             <div class="result-card animated-card">
                                 <h3><i class="fas fa-water"></i> Groundwater Information</h3>
                                 <div id="groundwater-info">
@@ -941,7 +1156,7 @@
                             </div>
                         </div>
                     </div>
-                    
+                   
                     <div class="tab-content" id="structures-tab">
                         <h3>Recommended Solutions</h3>
                         <div id="recommended-structures">
@@ -951,14 +1166,14 @@
                                 <p><strong>Description:</strong> Ideal for your soil type and available space. Will help recharge groundwater effectively.</p>
                                 <p><strong>Benefits:</strong> Improves groundwater levels, requires minimal maintenance</p>
                             </div>
-                            
+                           
                             <div class="recommendation animated-card">
                                 <h4><i class="fas fa-store"></i> Storage Tank</h4>
                                 <p><strong>Capacity:</strong> <span id="tank-capacity">5,000</span> liters</p>
                                 <p><strong>Description:</strong> Suitable for your household needs and roof area. Can provide water for non-potable uses.</p>
                                 <p><strong>Benefits:</strong> Reduces water bills, provides backup water supply</p>
                             </div>
-                            
+                           
                             <div class="recommendation animated-card">
                                 <h4><i class="fas fa-filter"></i> Filtration System</h4>
                                 <p><strong>Type:</strong> Two-stage sediment and carbon filter</p>
@@ -966,12 +1181,12 @@
                                 <p><strong>Benefits:</strong> Improves water quality, reduces maintenance needs</p>
                             </div>
                         </div>
-                        
+                       
                         <div class="chart-container">
                             <canvas id="structureChart"></canvas>
                         </div>
                     </div>
-                    
+                   
                     <div class="tab-content" id="cost-tab">
                         <h3>Cost-Benefit Analysis</h3>
                         <div class="cost-analysis">
@@ -980,30 +1195,30 @@
                                 <p>₹<span id="initial-cost">25,000</span> - ₹<span id="max-cost">35,000</span></p>
                                 <small>Including materials and installation</small>
                             </div>
-                            
+                           
                             <div class="cost-item animated-card">
                                 <h4><i class="fas fa-coins"></i> Annual Water Savings</h4>
                                 <p>₹<span id="annual-savings">8,000</span> - ₹<span id="max-savings">12,000</span></p>
                                 <small>Based on current water rates</small>
                             </div>
-                            
+                           
                             <div class="cost-item animated-card">
                                 <h4><i class="fas fa-calendar-alt"></i> Payback Period</h4>
                                 <p><span id="payback-period">3-4</span> years</p>
                                 <small>Time to recover your investment</small>
                             </div>
-                            
+                           
                             <div class="cost-item animated-card">
                                 <h4><i class="fas fa-tools"></i> Maintenance Cost</h4>
                                 <p>₹<span id="maintenance-cost">1,000</span> - ₹<span id="max-maintenance">2,000</span> per year</p>
                                 <small>Annual upkeep expenses</small>
                             </div>
                         </div>
-                        
+                       
                         <div class="chart-container">
                             <canvas id="costChart"></canvas>
                         </div>
-                        
+                       
                         <div class="result-card animated-card">
                             <h3><i class="fas fa-chart-line"></i> Long-term Projection</h3>
                             <p>Based on current water rates, your investment in rainwater harvesting could save you over ₹<span id="long-term-savings">1,00,000</span> in the next 10 years.</p>
@@ -1012,7 +1227,7 @@
                             </div>
                         </div>
                     </div>
-                    
+                   
                     <div class="tab-content" id="location-tab">
                         <h3>Location Analysis</h3>
                         <div class="result-card">
@@ -1022,7 +1237,7 @@
                                 <div id="location-map"></div>
                             </div>
                         </div>
-                        
+                       
                         <div class="result-grid">
                             <div class="result-card animated-card">
                                 <h3><i class="fas fa-info-circle"></i> Regional Data</h3>
@@ -1031,7 +1246,7 @@
                                 <p><strong>Aquifer Type:</strong> Alluvial</p>
                                 <p><strong>Recharge Potential:</strong> High</p>
                             </div>
-                            
+                           
                             <div class="result-card animated-card">
                                 <h3><i class="fas fa-calendar"></i> Seasonal Factors</h3>
                                 <p><strong>Monsoon Season:</strong> June to September</p>
@@ -1042,11 +1257,11 @@
                         </div>
                     </div>
                 </div>
-                
+               
                 <div class="print-section">
                     <h3 class="card-title"><i class="fas fa-file-pdf"></i> Report Generation</h3>
                     <p>Generate a comprehensive PDF report of your rainwater harvesting assessment to share with contractors, officials, or for your records.</p>
-                    
+                   
                     <div class="hero-buttons">
                         <button id="print-report" class="btn btn-secondary"><i class="fas fa-print"></i> Print Report</button>
                         <button id="save-report" class="btn btn-accent"><i class="fas fa-download"></i> Save as PDF</button>
@@ -1063,17 +1278,17 @@
                     <h3><i class="fas fa-check-double"></i> Feasibility Analysis</h3>
                     <p>Comprehensive assessment of rainwater harvesting potential based on your specific location and property characteristics.</p>
                 </div>
-                
+               
                 <div class="result-card animated-card">
                     <h3><i class="fas fa-ruler-combined"></i> Structure Sizing</h3>
                     <p>Precise calculations for optimal dimensions of recharge pits, trenches, and storage tanks.</p>
                 </div>
-                
+               
                 <div class="result-card animated-card">
                     <h3><i class="fas fa-chart-pie"></i> Cost-Benefit Analysis</h3>
                     <p>Detailed financial analysis including initial investment, payback period, and long-term savings.</p>
                 </div>
-                
+               
                 <div class="result-card animated-card">
                     <h3><i class="fas fa-print"></i> Professional Reporting</h3>
                     <p>Generate comprehensive reports that can be shared with contractors, officials, or for personal records.</p>
@@ -1085,59 +1300,59 @@
             <div class="card">
                 <h2 class="card-title"><i class="fas fa-info-circle"></i> About Cloud2Ground</h2>
                 <p> Our mission is to promote sustainable water management practices through technology.</p>
-                
+               
                 <p>This tool incorporates scientific models from the Central Ground Water Board to provide accurate assessments of rainwater harvesting potential.</p>
-                
+               
                 <h3 style="margin: 30px 0 20px; color: var(--primary);">Our Team</h3>
                 <div class="team-grid">
                     <div class="team-member animated-card">
                         <div class="team-member-img">
-                            <i class="fas fa-user"></i>
+                            <img src="images/vivekanand.jpg" alt="Vivekanand Gulshetty">
                         </div>
                         <div class="team-info">
                             <h4>Vivekanand Gulshetty</h4>
                         </div>
                     </div>
-                    
+                   
                     <div class="team-member animated-card">
                         <div class="team-member-img">
-                            <i class="fas fa-user"></i>
+                            <img src="images/suhas.jpg" alt="Suhas P">
                         </div>
                         <div class="team-info">
-                            <h4>Suhas P </h4>
+                            <h4>Suhas P</h4>
                         </div>
                     </div>
-                    
+                   
                     <div class="team-member animated-card">
                         <div class="team-member-img">
-                            <i class="fas fa-user"></i>
+                            <img src="images/shefali.jpg" alt="Shefali Jirgi">
                         </div>
                         <div class="team-info">
                             <h4>Shefali Jirgi</h4>
                         </div>
                     </div>
-                    
+                   
                     <div class="team-member animated-card">
                         <div class="team-member-img">
-                            <i class="fas fa-user"></i>
+                            <img src="images/sakshi.jpg" alt="Sakshi Inamdar">
                         </div>
                         <div class="team-info">
-                            <h4>Sakshi Inamdar </h4>
+                            <h4>Sakshi Inamdar</h4>
                         </div>
                     </div>
-                    
+                   
                     <div class="team-member animated-card">
                         <div class="team-member-img">
-                            <i class="fas fa-user"></i>
+                            <img src="images/sumeet.jpg" alt="Sumeet">
                         </div>
                         <div class="team-info">
                             <h4>Sumeet</h4>
                         </div>
                     </div>
-                    
+                   
                     <div class="team-member animated-card">
                         <div class="team-member-img">
-                            <i class="fas fa-user"></i>
+                            <img src="images/pallavi.jpg" alt="Pallavi Madbul">
                         </div>
                         <div class="team-info">
                             <h4>Pallavi Madbul</h4>
@@ -1151,7 +1366,7 @@
             <div class="card">
                 <h2 class="card-title"><i class="fas fa-envelope"></i> Contact Us</h2>
                 <p>Have questions or need support with your rainwater harvesting project? Reach out to our team of experts.</p>
-                
+               
                 <div class="form-grid" style="margin-top: 30px;">
                     <div class="contact-form">
                         <h3 style="margin-bottom: 20px; color: var(--primary);">Send us a Message</h3>
@@ -1159,50 +1374,100 @@
                             <label for="contact-name">Your Name</label>
                             <input type="text" id="contact-name" placeholder="Enter your name">
                         </div>
-                        
+                       
                         <div class="form-group">
                             <label for="contact-email">Email Address</label>
                             <input type="email" id="contact-email" placeholder="Enter your email">
                         </div>
-                        
+                       
                         <div class="form-group">
                             <label for="contact-phone">Phone Number</label>
                             <input type="tel" id="contact-phone" placeholder="Enter your phone number">
                         </div>
-                        
+                       
                         <div class="form-group">
                             <label for="contact-message">Message</label>
                             <textarea id="contact-message" rows="5" placeholder="Type your message here"></textarea>
                         </div>
-                        
+                       
                         <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send Message</button>
                     </div>
-                    
+                   
                     <div>
                         <h3 style="margin-bottom: 20px; color: var(--primary);">Contact Information</h3>
                         <div class="result-card animated-card">
                             <h4><i class="fas fa-map-marker-alt"></i> Address</h4>
-                            
+                           
                         </div>
-                        
+                       
                         <div class="result-card animated-card">
                             <h4><i class="fas fa-phone"></i> Phone</h4>
                             <p>+91 00000 00000</p>
                         </div>
-                        
+                       
                         <div class="result-card animated-card">
                             <h4><i class="fas fa-envelope"></i> Email</h4>
                             <p>info@cloud2ground.com</p>
                         </div>
-                        
+                       
                         <div class="result-card animated-card">
                             <h4><i class="fas fa-clock"></i> Business Hours</h4>
                             <p>Monday-Saturday</p>
                         </div>
                     </div>
                 </div>
-                
+               
                 <!-- Removed the office map container -->
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="card faq-section">
+            <h2 class="card-title"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What is rainwater harvesting?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Rainwater harvesting is the process of collecting and storing rainwater for later use. It typically involves capturing rainwater from surfaces like roofs, directing it through pipes, filtering it, and storing it in tanks or recharging it into the ground to replenish groundwater.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How much does a rainwater harvesting system cost?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>The cost varies depending on the size of your roof, the type of system, and your location. A basic system for a typical home can range from ₹25,000 to ₹50,000, while more comprehensive systems with storage tanks and filtration can cost ₹50,000 to ₹1,00,000 or more.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>Can I use harvested rainwater for drinking?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>With proper filtration and treatment, harvested rainwater can be made safe for drinking. However, it's generally recommended for non-potable uses like gardening, flushing toilets, and laundry to reduce treatment costs and complexity.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>How much water can I collect from my roof?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>The amount of water you can collect depends on your roof area and local rainfall. As a rough estimate, every 1 square meter of roof area can collect about 1 liter of water for every 1 mm of rainfall. Our assessment tool can give you a precise estimate based on your specific situation.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    <span>What maintenance does a rainwater harvesting system require?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>Regular maintenance includes cleaning gutters and filters, inspecting tanks for leaks, and ensuring the system is free from debris. Most systems require minimal maintenance, typically just a few hours per year.</p>
+                </div>
             </div>
         </section>
     </main>
@@ -1219,7 +1484,7 @@
                         <a href="#"><i class="fab fa-facebook"></i> Facebook</a>
                     </div>
                 </div>
-                
+               
                 <div class="footer-section">
                     <h3>Quick Links</h3>
                     <div class="footer-links">
@@ -1229,7 +1494,7 @@
                         <a href="#contact">Contact</a>
                     </div>
                 </div>
-                
+               
                 <div class="footer-section">
                     <h3>Resources</h3>
                     <div class="footer-links">
@@ -1239,7 +1504,7 @@
                         <a href="#">Government Schemes</a>
                     </div>
                 </div>
-                
+               
                 <div class="footer-section">
                     <h3>Contact Us</h3>
                     <div class="footer-links">
@@ -1249,12 +1514,46 @@
                     </div>
                 </div>
             </div>
-            
+           
             <div class="footer-bottom">
                 <p>&copy; Cloud2Ground. | <a href="#" style="color: white;">Privacy Policy</a> | <a href="#" style="color: white;">Terms of Service</a></p>
             </div>
         </div>
     </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <div class="chatbot-title">
+                    <i class="fas fa-robot"></i>
+                    <span>Rainwater Assistant</span>
+                </div>
+                <button class="chatbot-close" id="chatbot-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm your rainwater harvesting assistant. How can I help you today?
+                    <div class="suggested-questions">
+                        <div class="suggested-question" data-question="What is rainwater harvesting?">What is rainwater harvesting?</div>
+                        <div class="suggested-question" data-question="How much does a system cost?">How much does a system cost?</div>
+                        <div class="suggested-question" data-question="What maintenance is required?">What maintenance is required?</div>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Type your question here...">
+                <button class="chatbot-send" id="chatbot-send">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+        <button class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fas fa-comments"></i>
+        </button>
+    </div>
 
     <div class="notification" id="notification">
         <i class="fas fa-check-circle"></i> <span id="notification-text">Your assessment has been completed successfully!</span>
@@ -1273,19 +1572,31 @@
             const exportButton = document.getElementById('export-data');
             const tabs = document.querySelectorAll('.tab');
             const tabContents = document.querySelectorAll('.tab-content');
-            
+           
+            // Chatbot Elements
+            const chatbotToggle = document.getElementById('chatbot-toggle');
+            const chatbotWindow = document.getElementById('chatbot-window');
+            const chatbotClose = document.getElementById('chatbot-close');
+            const chatbotMessages = document.getElementById('chatbot-messages');
+            const chatbotInput = document.getElementById('chatbot-input');
+            const chatbotSend = document.getElementById('chatbot-send');
+            const suggestedQuestions = document.querySelectorAll('.suggested-question');
+           
+            // FAQ Elements
+            const faqItems = document.querySelectorAll('.faq-item');
+           
             // Initialize maps
             let locationMap;
             initMaps();
-            
+           
             // Form submission
             assessmentForm.addEventListener('submit', function(e) {
                 e.preventDefault();
-                
+               
                 // Show loading animation
                 loadingElement.style.display = 'block';
                 resultsSection.style.display = 'none';
-                
+               
                 // Simulate processing time
                 setTimeout(function() {
                     // Get form values
@@ -1298,74 +1609,74 @@
                     const soilType = document.getElementById('soil-type').value;
                     const rainfall = parseFloat(document.getElementById('rainfall').value);
                     const waterRate = parseFloat(document.getElementById('water-rate').value);
-                    
+                   
                     // Update location details
-                    document.getElementById('location-details').textContent = 
+                    document.getElementById('location-details').textContent =
                         `The map below shows your specified location (${location}) for reference.`;
-                    
+                   
                     // Update map with new location (simulated)
                     updateMapLocation(location);
-                    
+                   
                     // Perform calculations
                     const runoffCoefficient = getRunoffCoefficient(roofType);
                     const harvestableWater = roofArea * rainfall * runoffCoefficient / 1000; // in liters
                     const feasibilityScore = calculateFeasibility(roofArea, rainfall, openSpace, soilType);
-                    
+                   
                     // Update all result values
                     updateResultValues(harvestableWater, feasibilityScore, roofArea, rainfall, openSpace, soilType, waterRate);
-                    
+                   
                     // Display results
                     displayResults(name, location, harvestableWater, feasibilityScore, roofArea, openSpace, soilType, rainfall);
-                    
+                   
                     // Hide loading, show results
                     loadingElement.style.display = 'none';
                     resultsSection.style.display = 'block';
-                    
+                   
                     // Show notification
                     showNotification("Assessment completed successfully! Scroll down to view your results.");
-                    
+                   
                     // Scroll to results
                     resultsSection.scrollIntoView({ behavior: 'smooth' });
                 }, 2000);
             });
-            
+           
             // Tab functionality
             tabs.forEach(tab => {
                 tab.addEventListener('click', () => {
                     const tabId = tab.getAttribute('data-tab');
-                    
+                   
                     // Deactivate all tabs
                     tabs.forEach(t => t.classList.remove('active'));
                     tabContents.forEach(tc => tc.classList.remove('active'));
-                    
+                   
                     // Activate current tab
                     tab.classList.add('active');
                     document.getElementById(`${tabId}-tab`).classList.add('active');
                 });
             });
-            
+           
             // Print report
             printButton.addEventListener('click', function() {
                 window.print();
             });
-            
+           
             // Save report (simulated)
             saveButton.addEventListener('click', function() {
                 showNotification("Report saved as PDF successfully!");
             });
-            
+           
             // Export data (simulated)
             exportButton.addEventListener('click', function() {
                 showNotification("Data exported successfully!");
             });
-            
+           
             // Smooth scrolling for navigation links
             document.querySelectorAll('nav a, .hero-buttons a').forEach(anchor => {
                 anchor.addEventListener('click', function(e) {
                     e.preventDefault();
                     const targetId = this.getAttribute('href');
                     const targetElement = document.querySelector(targetId);
-                    
+                   
                     if (targetElement) {
                         targetElement.scrollIntoView({
                             behavior: 'smooth'
@@ -1373,7 +1684,43 @@
                     }
                 });
             });
-            
+           
+            // Chatbot functionality
+            chatbotToggle.addEventListener('click', function() {
+                chatbotWindow.style.display = 'flex';
+                chatbotToggle.style.display = 'none';
+                chatbotInput.focus();
+            });
+           
+            chatbotClose.addEventListener('click', function() {
+                chatbotWindow.style.display = 'none';
+                chatbotToggle.style.display = 'flex';
+            });
+           
+            chatbotSend.addEventListener('click', sendMessage);
+           
+            chatbotInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+           
+            suggestedQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const questionText = this.getAttribute('data-question');
+                    chatbotInput.value = questionText;
+                    sendMessage();
+                });
+            });
+           
+            // FAQ functionality
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    item.classList.toggle('active');
+                });
+            });
+           
             // Initialize maps
             function initMaps() {
                 // Initialize location map
@@ -1382,23 +1729,23 @@
                     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                 }).addTo(locationMap);
             }
-            
+           
             // Update map location (simulated)
             function updateMapLocation(location) {
                 // In a real application, you would geocode the location
                 // For demonstration, we'll just use a random location in India
                 const randomLat = 20.5937 + (Math.random() * 10 - 5);
                 const randomLng = 78.9629 + (Math.random() * 10 - 5);
-                
+               
                 locationMap.setView([randomLat, randomLng], 10);
-                
+               
                 // Clear existing markers
                 locationMap.eachLayer(function(layer) {
                     if (layer instanceof L.Marker) {
                         locationMap.removeLayer(layer);
                     }
                 });
-                
+               
                 // Add new marker with red icon
                 const redIcon = new L.Icon({
                     iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
@@ -1408,61 +1755,61 @@
                     popupAnchor: [1, -34],
                     shadowSize: [41, 41]
                 });
-                
+               
                 L.marker([randomLat, randomLng], {icon: redIcon})
                     .addTo(locationMap)
                     .bindPopup(`<b>Your Location</b><br>${location}`)
                     .openPopup();
             }
-            
+           
             // Update all result values based on calculations
             function updateResultValues(waterPotential, feasibilityScore, roofArea, rainfall, openSpace, soilType, waterRate) {
                 // Update water potential
-                document.getElementById('water-potential').innerHTML = 
+                document.getElementById('water-potential').innerHTML =
                     `Your annual rainwater harvesting potential is approximately <strong>${Math.round(waterPotential).toLocaleString()} liters</strong>.`;
-                
+               
                 // Update feasibility result
-                document.getElementById('feasibility-result').innerHTML = 
+                document.getElementById('feasibility-result').innerHTML =
                     `Based on your inputs, rooftop rainwater harvesting is <strong>${getFeasibilityText(feasibilityScore)}</strong> at your location.`;
-                
+               
                 // Update rainfall data
                 document.getElementById('annual-rainfall').textContent = rainfall;
-                
+               
                 // Update structure recommendations based on inputs
                 const tankCapacity = Math.round(waterPotential * 0.1); // 10% of annual harvest
                 document.getElementById('tank-capacity').textContent = tankCapacity.toLocaleString();
-                
+               
                 // Update pit dimensions based on available space
                 const pitSize = Math.min(openSpace / 10, 3).toFixed(1);
                 document.getElementById('pit-dimensions').textContent = `${pitSize}m x ${pitSize}m x 2m`;
-                
+               
                 // Update cost estimates based on roof area and other factors
                 const initialCost = Math.round(roofArea * 500 + openSpace * 300);
                 const maxCost = Math.round(initialCost * 1.4);
                 document.getElementById('initial-cost').textContent = initialCost.toLocaleString();
                 document.getElementById('max-cost').textContent = maxCost.toLocaleString();
-                
+               
                 // Update savings based on water potential and water rate
                 const annualSavings = Math.round(waterPotential * waterRate / 1000); // Convert to cost savings
                 const maxSavings = Math.round(annualSavings * 1.5);
                 document.getElementById('annual-savings').textContent = annualSavings.toLocaleString();
                 document.getElementById('max-savings').textContent = maxSavings.toLocaleString();
-                
+               
                 // Update payback period
                 const paybackYears = (initialCost / annualSavings).toFixed(1);
                 document.getElementById('payback-period').textContent = paybackYears;
-                
+               
                 // Update maintenance cost
                 const maintenanceCost = Math.round(initialCost * 0.05);
                 const maxMaintenance = Math.round(maintenanceCost * 2);
                 document.getElementById('maintenance-cost').textContent = maintenanceCost.toLocaleString();
                 document.getElementById('max-maintenance').textContent = maxMaintenance.toLocaleString();
-                
+               
                 // Update long-term savings
                 const longTermSavings = Math.round(annualSavings * 10 - initialCost);
                 document.getElementById('long-term-savings').textContent = longTermSavings.toLocaleString();
             }
-            
+           
             // Helper functions
             function getRunoffCoefficient(roofType) {
                 const coefficients = {
@@ -1474,21 +1821,21 @@
                 };
                 return coefficients[roofType] || 0.7;
             }
-            
+           
             function calculateFeasibility(roofArea, rainfall, openSpace, soilType) {
                 let score = (roofArea * rainfall / 1000) * 0.4;
-                
+               
                 if (openSpace > 20) score += 30;
                 else if (openSpace > 10) score += 20;
                 else if (openSpace > 5) score += 10;
-                
+               
                 if (soilType === 'sandy') score += 20;
                 else if (soilType === 'loamy') score += 15;
                 else if (soilType === 'clay') score += 10;
-                
+               
                 return Math.min(100, score);
             }
-            
+           
             function displayResults(name, location, waterPotential, feasibilityScore, roofArea, openSpace, soilType, rainfall) {
                 // Create charts
                 createFeasibilityChart(feasibilityScore);
@@ -1498,23 +1845,89 @@
                 createCostChart();
                 createSavingsChart();
             }
-            
+           
             function getFeasibilityText(score) {
                 if (score >= 80) return 'highly feasible';
                 if (score >= 60) return 'feasible';
                 if (score >= 40) return 'moderately feasible';
                 return 'less feasible';
             }
-            
+           
             function showNotification(message) {
                 notificationText.textContent = message;
                 notification.classList.add('show');
-                
+               
                 setTimeout(() => {
                     notification.classList.remove('show');
                 }, 5000);
             }
-            
+           
+            // Chatbot functions
+            function sendMessage() {
+                const message = chatbotInput.value.trim();
+                if (message === '') return;
+               
+                // Add user message
+                addMessage(message, 'user');
+                chatbotInput.value = '';
+               
+                // Generate and add bot response
+                setTimeout(() => {
+                    const response = generateResponse(message);
+                    addMessage(response, 'bot');
+                   
+                    // Scroll to bottom of messages
+                    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+                }, 1000);
+            }
+           
+            function addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                messageDiv.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+                messageDiv.textContent = text;
+               
+                chatbotMessages.appendChild(messageDiv);
+               
+                // Scroll to bottom of messages
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            }
+           
+            function generateResponse(question) {
+                const lowerQuestion = question.toLowerCase();
+               
+                // Define responses for common questions
+                if (lowerQuestion.includes('what is rainwater harvesting') ||
+                    lowerQuestion.includes('define rainwater harvesting')) {
+                    return "Rainwater harvesting is the process of collecting and storing rainwater for later use. It typically involves capturing rainwater from surfaces like roofs, directing it through pipes, filtering it, and storing it in tanks or recharging it into the ground to replenish groundwater.";
+                } else if (lowerQuestion.includes('cost') || lowerQuestion.includes('price') ||
+                           lowerQuestion.includes('how much')) {
+                    return "The cost of a rainwater harvesting system varies based on size and complexity. A basic system for a typical home can range from ₹25,000 to ₹50,000, while more comprehensive systems with storage tanks and filtration can cost ₹50,000 to ₹1,00,000 or more. Our assessment tool can provide a more accurate estimate based on your specific situation.";
+                } else if (lowerQuestion.includes('maintenance') || lowerQuestion.includes('maintain')) {
+                    return "Rainwater harvesting systems require minimal maintenance. Regular tasks include cleaning gutters and filters, inspecting tanks for leaks, and ensuring the system is free from debris. Most systems need just a few hours of maintenance per year.";
+                } else if (lowerQuestion.includes('benefit') || lowerQuestion.includes('advantage')) {
+                    return "Rainwater harvesting offers many benefits: reduces water bills, provides backup water supply, reduces demand on municipal water, helps prevent flooding, recharges groundwater, and is environmentally friendly.";
+                } else if (lowerQuestion.includes('drink') || lowerQuestion.includes('potable') ||
+                           lowerQuestion.includes('safe to drink')) {
+                    return "With proper filtration and treatment, harvested rainwater can be made safe for drinking. However, it's generally recommended for non-potable uses like gardening, flushing toilets, and laundry to reduce treatment costs and complexity.";
+                } else if (lowerQuestion.includes('how much water') || lowerQuestion.includes('collect') ||
+                           lowerQuestion.includes('harvest')) {
+                    return "The amount of water you can collect depends on your roof area and local rainfall. As a rough estimate, every 1 square meter of roof area can collect about 1 liter of water for every 1 mm of rainfall. Our assessment tool can give you a precise estimate based on your specific situation.";
+                } else if (lowerQuestion.includes('government') || lowerQuestion.includes('subsidy') ||
+                           lowerQuestion.includes('incentive')) {
+                    return "Many local governments and municipalities offer subsidies or incentives for rainwater harvesting systems. These can include tax rebates, reduced water bills, or direct financial assistance. Check with your local municipal corporation for specific programs available in your area.";
+                } else if (lowerQuestion.includes('filter') || lowerQuestion.includes('filtration')) {
+                    return "A good rainwater harvesting system typically includes several filtration stages: 1) Mesh filters to remove leaves and debris, 2) First-flush diverters to discard the initial dirty water, 3) Sand filters for finer particles, and 4) Optional carbon filters for improved water quality if using for potable purposes.";
+                } else if (lowerQuestion.includes('storage') || lowerQuestion.includes('tank')) {
+                    return "Storage tanks for rainwater harvesting come in various materials including plastic, concrete, and metal. The size depends on your roof area, rainfall, and water needs. Common residential tank sizes range from 1,000 to 10,000 liters. Underground tanks save space but are more expensive to install.";
+                } else if (lowerQuestion.includes('hello') || lowerQuestion.includes('hi') ||
+                           lowerQuestion.includes('hey')) {
+                    return "Hello! I'm here to help with all your rainwater harvesting questions. What would you like to know?";
+                } else {
+                    return "I'm not sure I understand your question about rainwater harvesting. Could you please rephrase it, or ask about costs, benefits, maintenance, or how to get started?";
+                }
+            }
+           
             // Chart creation functions
             function createFeasibilityChart(score) {
                 const ctx = document.getElementById('feasibilityChart').getContext('2d');
@@ -1548,14 +1961,14 @@
                     });
                 }
             }
-            
+           
             function getFeasibilityColor(score) {
                 if (score >= 80) return '#4caf50';
                 if (score >= 60) return '#8bc34a';
                 if (score >= 40) return '#ffc107';
                 return '#f44336';
             }
-            
+           
             function createWaterChart(waterPotential) {
                 const ctx = document.getElementById('waterChart').getContext('2d');
                 if (ctx) {
@@ -1592,14 +2005,14 @@
                     });
                 }
             }
-            
+           
             function generateMonthlyData(annualTotal) {
                 // Monsoon months (June-Sept) have higher rainfall
                 const monsoonMultiplier = [0.5, 0.6, 0.7, 0.8, 1.2, 2.5, 3.0, 2.8, 2.0, 1.0, 0.6, 0.5];
                 const totalMultiplier = monsoonMultiplier.reduce((a, b) => a + b, 0);
                 return monsoonMultiplier.map(m => Math.round(m * annualTotal / totalMultiplier));
             }
-            
+           
             function createDetailedWaterChart() {
                 const ctx = document.getElementById('detailedWaterChart').getContext('2d');
                 if (ctx) {
@@ -1661,7 +2074,7 @@
                     });
                 }
             }
-            
+           
             function createStructureChart() {
                 const ctx = document.getElementById('structureChart').getContext('2d');
                 if (ctx) {
@@ -1693,7 +2106,7 @@
                     });
                 }
             }
-            
+           
             function createCostChart() {
                 const ctx = document.getElementById('costChart').getContext('2d');
                 if (ctx) {
@@ -1729,7 +2142,7 @@
                     });
                 }
             }
-            
+           
             function createSavingsChart() {
                 const ctx = document.getElementById('savingsChart').getContext('2d');
                 if (ctx) {
